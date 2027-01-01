@@ -13,13 +13,6 @@ fi
 [ -n "${GITHUB_PATH:-}" ] && echo "$B" >> "$GITHUB_PATH"
 if [ "${1:-}" = templates ] && [ ! -f "$T/version.txt" ]; then
   # The full archive is over 1 GB, so read just these files out of it.
-  python3 -m pip install -q --user remotezip==0.12.3 --break-system-packages
-  python3 - "$R/Godot_v$V-stable_export_templates.tpz" "$T" <<'P'
-import sys, pathlib
-from remotezip import RemoteZip
-url, out = sys.argv[1], pathlib.Path(sys.argv[2])
-with RemoteZip(url) as z:
-    for n in ("android_debug.apk", "android_release.apk", "android_source.zip", "web_nothreads_release.zip", "version.txt"):
-        (out / n).write_bytes(z.read("templates/" + n)); print("template", n)   # zip CRC is checked by read()
-P
+  python3 "$(dirname "$0")/fetch_from_zip.py" "$R/Godot_v$V-stable_export_templates.tpz" "$T" \
+    templates/{android_debug.apk,android_release.apk,android_source.zip,web_nothreads_release.zip,version.txt}
 fi
