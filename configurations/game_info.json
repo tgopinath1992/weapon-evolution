@@ -1,0 +1,20 @@
+{
+ "id": "weapon-evolution",
+ "title": "Weapon Evolution",
+ "slug": "weapon-evolution",
+ "order": 6,
+ "tagline": "Run one forge through every age.",
+ "category": "Progression Universe",
+ "tags": [
+  "Incremental",
+  "Fantasy"
+ ],
+ "version": "0.0.0",
+ "status": "planned",
+ "android_package": "com.baniantree.weaponevolution",
+ "platforms": [],
+ "languages": [
+  "en"
+ ],
+ "accessibility": []
+}

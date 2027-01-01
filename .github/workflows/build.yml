@@ -1,0 +1,15 @@
+name: Build
+on:
+  push:
+    branches: [main, develop]
+    paths-ignore: ["**.md", "documentation/**", "asset-prompts/**"]
+  pull_request:
+  workflow_dispatch:
+concurrency: {group: "build-${{ github.ref }}", cancel-in-progress: true}
+permissions: {contents: read}
+jobs:
+  game:
+    uses: tgopinath1992/baniantree-game-engine/.github/workflows/game-ci.yml@v0.1.2
+    with:
+      android: false
+      web: false

@@ -1,0 +1,15 @@
+name: Image request
+description: Artwork to make in ChatGPT
+labels: [image-generation]
+body:
+  - type: textarea
+    attributes: {label: Full ChatGPT prompt}
+    validations: {required: true}
+  - type: input
+    attributes: {label: File name, placeholder: assets/finds/new_find.webp}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Size and transparency, placeholder: "1024x1024, transparent"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Finished image, description: Drag the original PNG here}

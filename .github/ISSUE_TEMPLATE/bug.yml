@@ -1,0 +1,11 @@
+name: Bug report
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What happened?, description: What you did, what you saw, and what you expected. Screenshots help.}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Phone or browser, placeholder: "Pixel 8, Android 16, or Chrome on Windows"}
+  - type: input
+    attributes: {label: Game version, description: Shown at the bottom of the More tab}

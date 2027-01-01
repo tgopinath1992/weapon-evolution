@@ -1,0 +1,5 @@
+{
+ "name": "Weapon Evolution",
+ "image": "mcr.microsoft.com/devcontainers/universal:2",
+ "postCreateCommand": "addons/bt_engine/tools/setup_godot.sh && echo 'export PATH=$HOME/godot:$PATH' >> ~/.bashrc"
+}
