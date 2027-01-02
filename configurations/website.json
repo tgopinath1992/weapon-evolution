@@ -1,0 +1,55 @@
+{
+  "id": "p06",
+  "slug": "weapon-evolution",
+  "name": "Weapon Evolution",
+  "tagline": "Run one forge through every age.",
+  "description": "Run one forge through every age. The craft is the game: historical and fantasy pieces in a museum, with no violence shown.",
+  "overview": "Weapon Evolution is a planned game in the Progression Universe. Smelt, hammer in rhythm, and fit parts together to forge better gear for heroes. You climb step by step: stone, bronze, iron, steel, enchanted and star-metal forges. What makes it different: the craft is the game: historical and fantasy pieces in a museum, with no violence shown. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "category": "Progression Universe",
+  "alsoIn": [
+    "Casual"
+  ],
+  "tags": [
+    "incremental",
+    "fantasy",
+    "progression"
+  ],
+  "coverImage": "/games/weapon-evolution/card.jpg",
+  "screenshots": [],
+  "trailerUrl": null,
+  "gameUrl": null,
+  "googlePlayUrl": null,
+  "appStoreUrl": null,
+  "sourceUrl": "https://github.com/tgopinath1992/weapon-evolution",
+  "version": "0.0.0",
+  "updatedDate": "2027-01-02",
+  "playerMode": [
+    "single"
+  ],
+  "minPlayers": 1,
+  "maxPlayers": 1,
+  "difficulty": "Easy",
+  "difficultyLevels": [],
+  "featured": false,
+  "status": "coming-soon",
+  "forKids": false,
+  "ageRange": "10+",
+  "devices": [
+    "Web",
+    "Mobile web",
+    "Tablet",
+    "Desktop"
+  ],
+  "features": [
+    "Smelt, hammer in rhythm and fit parts together",
+    "Stone, bronze, iron, steel and beyond",
+    "A museum of historical and fantasy pieces",
+    "About the craft, with no violence shown"
+  ],
+  "howToPlay": [
+    "Smelt, hammer in rhythm, and fit parts together to forge better gear for heroes.",
+    "Stone, bronze, iron, steel, enchanted and star-metal forges.",
+    "The craft is the game: historical and fantasy pieces in a museum, with no violence shown."
+  ],
+  "accent": "#E0662E"
+}
