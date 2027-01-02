@@ -4,7 +4,7 @@
   "name": "Weapon Evolution",
   "tagline": "Run one forge through every age.",
   "description": "Pour, hammer and cool 18 pieces by hand, from a flint knife to a star sword, and fill a museum with your best work.",
-  "overview": "Every piece is made by hand in three short moments. Hold to pour and let go at the line, tap in time with the rings to hammer, then cool it at just the right instant. Good timing makes a masterpiece. The best copy of each piece goes on show in your museum with a short true fact: a khopesh from Egypt, a bronze helmet beaten from one sheet, the bending urumi of South India. Work through the stone, bronze, iron and steel ages, then into two made-up ones with ice bows and star-metal. This is a game about making things. Nobody is ever hurt in it. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
+  "overview": "Every piece is made by hand in three short moments. Hold to pour and let go at the line, tap in time with the rings to hammer, then cool it at just the right instant. Good timing makes a masterpiece. The best copy of each piece goes on show in your museum with a short true fact: a khopesh from Egypt, a bronze helmet beaten from one sheet, the bending urumi of South India. Work through the stone, bronze, iron and steel ages, then into two made-up ones with ice bows and star-metal. This is a game about making things. Nobody is ever hurt in it. It runs in the browser and has not been tested on many phones yet. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Casual"
@@ -52,7 +52,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "beta",
+  "status": "live",
   "forKids": false,
   "ageRange": "10+",
   "devices": [
