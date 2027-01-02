@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 - 2027-01-02
+The smiths are now people: cave dwellers, smithy workers and star smiths. The workshop is simpler and calmer.
+
 ## 0.3.0 - 2027-01-02
 The smithy is now real 3D. Turn it with your finger while a fox and a bear pour, hammer and cool each piece.
 

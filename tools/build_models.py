@@ -67,7 +67,7 @@ m = Model('wallwin', ao=.6); m.box((2, 2.8, .2), (0, 0, 0), '#c89a70', bevel=0);
 m = Model('asteroid', ground=False); m.ball((.6, .5, .55), (0, 0, 0), ('#4a4478', '#8a86c0'), lumps=.3, n=3, seed=9)
 m = Model('planet', ground=False, ao=0); m.ball(1, (0, 0, 0), ('#e8783a', '#ffd89a'), n=3); m.ring(1.6, .1, (0, 0, 0), '#ffe9c0', r=(70, 0, 14), n=40, m=6)
 # ---- the smiths ----
-biped('bear', 'bear', '#c8643c', '#4a4f66', apron='#6a4228'); biped('fox', 'fox', '#3f7fa8', '#4a4630', apron='#6a4228', hat=cap('#e8a62c')); biped('badger', 'badger', '#e8a62c', '#3f4560', apron='#6a4228', hat=cap('#c0392b'))
-biped('cavebear', 'bear', '#b08050', '#8a5a36', hat=leafband, skirt=True); biped('cavefox', 'fox', '#c89a60', '#8a5a36', hat=leafband, skirt=True)
-biped('starbear', 'bear', '#4a5ac8', '#2b3068', hat=visor('#ffe36a')); biped('starfox', 'fox', '#8a5ae0', '#3a2a68', hat=visor('#8fe8ff'))
+human('smith', '#c98a5a', '#2a1a14', '#c8643c', '#4a4f66', apron='#6a4228', beard='#2a1a14', wide=1.2); human('helper', '#f0c8a4', '#a84a20', '#3f7fa8', '#4a4630', 'tail', apron='#6a4228'); human('helper2', '#8a5432', '#1c1210', '#e8a62c', '#3f4560', hat='cap', hatc='#c0392b', apron='#6a4228', tall=.9)
+human('cavesmith', '#a8683e', '#2a1a14', '#b08050', '#8a5a36', 'long', skirt=True, beard='#2a1a14', wide=1.15); human('cavehelper', '#c98a5a', '#5a3018', '#c89a60', '#8a5a36', 'curly', skirt=True)
+human('starsmith', '#8a5432', '#1c1210', '#4a5ac8', '#2b3068', hat='visor', hatc='#ffe36a', wide=1.1); human('starhelper', '#e8b48a', '#e8e6e0', '#8a5ae0', '#3a2a68', 'bun', hat='visor', hatc='#8fe8ff')
 save(HERE + '/../assets/models.bin')

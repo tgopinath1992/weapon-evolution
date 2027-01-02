@@ -18,7 +18,7 @@
   "screenshots": [
     {
       "src": "/games/weapon-evolution/screen-desktop.jpg",
-      "alt": "A fox and a bear pour glowing metal in a warm smithy",
+      "alt": "Two smiths pour glowing metal in a warm smithy",
       "kind": "desktop"
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "src": "/games/weapon-evolution/screen-phone.jpg",
-      "alt": "A fox and a bear pour glowing metal in a warm smithy, on a phone",
+      "alt": "Two smiths pour glowing metal in a warm smithy, on a phone",
       "kind": "phone"
     },
     {
@@ -42,7 +42,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/weapon-evolution",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -83,7 +83,8 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
-    "The smithy is now real 3D. Turn it with your finger while a fox and a bear pour, hammer and cool each piece.",
+    "The smiths are now people: cave dwellers, smithy workers and star smiths. The workshop is simpler and calmer.",
+    "The smithy is now real 3D. Turn it with your finger while the smiths pour, hammer and cool each piece.",
     "An apprentice can forge for you, good but seldom perfect, with 1×, 2× and 4× speed. New: flying sparks, steam, a fire that breathes, endless goals and a surprise to catch.",
     "First playable version, small on purpose."
   ],

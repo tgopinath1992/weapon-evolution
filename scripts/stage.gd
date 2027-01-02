@@ -118,23 +118,21 @@ func _build() -> void:
 			still_t("disc", Transform3D(Basis.from_scale(Vector3(5.6, 0.05, 5.6)), Vector3(0, 0.03, 0)), Color("a87a5c"))
 			still("block", Vector3.ZERO)
 			still("campfire", Vector3(-1.9, 0.03, -1.3), 0.0, 1.1)
-			for i in 16:
+			for i in 7:
 				var a := i * 2.4
-				still(["grass", "rock", "crystal", "bush"][i % 4], Vector3(sin(a) * (6.4 + i % 3), 0, cos(a) * (6.4 + i % 3)), a, 0.9)
+				still(["rock", "bush"][i % 2], Vector3(sin(a) * (6.4 + i % 3), 0, cos(a) * (6.4 + i % 3)), a, 0.9)
 		1:
 			air(Color("4a86c8"), Color("ffe0b8"), Color("7aa860"), 0.6)
 			light(Vector3(-50, 36, 0), Color("ffe6c0"), 0.72, Color("d0c8d8"), 0.44)
 			slab(Vector3(0, -0.06, 0), Vector3(120, 1, 120), Color("86b85a"))
 			slab(Vector3(0, 0.0, 0), Vector3(10.4, 0.3, 10.4), Color("6a5a50"))
-			for x in 7:
-				for z in 7:
-					slab(Vector3((x - 3) * 1.46, 0.03, (z - 3) * 1.46), Vector3(1.42, 0.2, 1.42), [Color("a89a8c"), Color("b8aa9a"), Color("9c8e82")][(x * 3 + z * 5) % 3])
+			slab(Vector3(0, 0.03, 0), Vector3(10.1, 0.2, 10.1), Color("b8aa9a"))
 			still("anvil", Vector3(0, 0.03, 0))
 			still("furnace", Vector3(-2.5, 0.03, -2.3), 0.55, 1.15)
 			still("barrel", Vector3(1.9, 0.03, -0.9), 0.0, 1.0)
-			for i in 24:
+			for i in 10:
 				var a := i * 2.4
-				still(["tree", "pine", "bush", "flower"][i % 4], Vector3(sin(a) * (11.0 + i % 5), -0.06, cos(a) * (11.0 + i % 5)), a, [1.9, 2.1, 1.2, 1.0][i % 4])
+				still(["tree", "pine"][i % 2], Vector3(sin(a) * (11.0 + i % 5), -0.06, cos(a) * (11.0 + i % 5)), a, [1.9, 2.1][i % 2])
 		2:
 			air(Color("0c0f34"), Color("3a2a78"), Color("141a4a"), 0.3, 1.0)
 			sky.set_shader_parameter("drop", 0.3)
@@ -237,7 +235,7 @@ func _smiths(calm: float) -> void:
 	var k := 1.0 - absf(_blow * 2.0 - 1.0) if BT.motion() else 0.0
 	var at_work := game.step == WeaponGame.HAMMER
 	var hop := 0.1 * k + 0.02 * sin(_clock * 2.0) * calm
-	put(kind + "bear", Vector3(1.5, 0.05 + hop, -0.5), -1.25 + 0.15 * k, 1.12, Color(_clock * 2.0 + k * 3.0, 0.15 * calm + 0.8 * k, 0, 0))
+	put(kind + "smith", Vector3(1.5, 0.05 + hop, -0.5), -1.25 + 0.15 * k, 1.12, Color(_clock * 2.0 + k * 3.0, 0.15 * calm + 0.8 * k, 0, 0))
 	if at_work:
 		var b := Basis(Vector3.BACK, lerpf(-0.35, 1.15, k))
 		put_t("mallet", Transform3D(b, Vector3(1.02, HEIGHT + 0.12, 0.3)))
@@ -246,7 +244,7 @@ func _smiths(calm: float) -> void:
 	for i in n:
 		var p: Vector3 = [Vector3(-1.45, 0.05, -1.9), Vector3(2.6, 0.05, -2.3), Vector3(0.6, 0.05, -2.9)][i]
 		var beat := _clock * 3.4 + i * 1.7
-		var who: String = (kind + "fox") if i != 1 or _built != 1 else "badger"
+		var who: String = (kind + "helper") if i != 1 or _built != 1 else "helper2"
 		put(who, p + Vector3(0, absf(sin(beat)) * 0.1 * calm, 0), [-1.9, -0.6, 0.2][i], 1.0, Color(beat * 2.0, 0.7 * calm, 0, 0))
 	if _built == 1:
 		put_t("bellows", Transform3D(Basis(Vector3.UP, 2.4).scaled(Vector3(1, 0.85 + 0.2 * sin(_clock * 3.4) * calm, 1)), Vector3(-1.2, 0.03, -2.6)))

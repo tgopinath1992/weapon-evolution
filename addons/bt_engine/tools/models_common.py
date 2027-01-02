@@ -76,6 +76,41 @@ def tophat(color='#2b2b36'): return lambda m, h: (m.cyl(0.36, 0.05, (0, h + 0.22
 def leafband(m, h): m.ring(0.3, 0.035, (0, h + 0.19, 0), '#7a4f2a', r=(84, 0, 0)); [m.ball((0.05, 0.14, 0.02), (x, h + 0.33, 0.24), '#6abf4b', r=(0, 0, -x * 150)) for x in (-0.1, 0.0, 0.1)]
 def visor(color): return lambda m, h: (m.ring(0.3, 0.05, (0, h + 0.14, 0), color, r=(86, 0, 0), mat=SHINY), m.box((0.5, 0.14, 0.05), (0, h - 0.01, 0.31), '#7fe3ff', bevel=0.05, mat=WINDOW), m.ball(0.06, (0.34, h + 0.14, 0), '#ffffff', mat=GLOW))
 
+def human(name, skin, hair, top, pants, style='short', hat=None, hatc='#ffc83a', hold=None, apron=None, skirt=False, tall=1.0, wide=1.0, shoes='#4a3a34', beard=None):
+    """A simple person, about 1.5 high: few clear shapes, plain colours, two dots for eyes.
+    The hand is where biped() has it, so the same tools fit. hat: chef, cap, helmet, straw, band or visor."""
+    m = Model(name); w = wide; h = 1.24
+    for k in (-1, 1):
+        j = leg(k, 0.5)
+        m.cyl(0.085 * w, 0.48, (0.115 * k * w, 0.06, 0), pants, top=0.11 * w, n=12, joint=j); m.ball((0.095, 0.07, 0.15), (0.115 * k * w, 0.06, 0.04), shoes, joint=j, n=2)
+        a = leg(-k * 0.8, 0.84)
+        m.tube([(0.24 * k * w, 0.92, 0), (0.36 * k * w, 0.72, 0.05), (0.41 * k, 0.55, 0.14)], [0.08, 0.07, 0.06], top, joint=a); m.ball(0.075, (0.42 * k, 0.5, 0.17), skin, joint=a, n=2)
+    m.cyl(0.2 * w, 0.5, (0, 0.5, 0), top, top=0.235 * w, n=18, sz=0.78, bevel=0.07)
+    if skirt: m.cyl(0.33 * w, 0.34, (0, 0.28, 0), top, top=0.2 * w, n=18, sz=0.9)
+    if apron: m.box((0.3 * w, 0.52, 0.05), (0, 0.36, 0.17 if not skirt else 0.24), apron, bevel=0.03)
+    m.cyl(0.07, 0.12, (0, 0.96, 0), skin, n=10)
+    m.ball((0.2, 0.225, 0.2), (0, h, 0), skin, n=3)
+    for k in (-1, 1): m.ball((0.024, 0.034, 0.014), (0.075 * k, h + 0.01, 0.19), '#2a201c', mat=SHINY, n=1)
+    if style != 'bald': m.ball((0.218, 0.2, 0.218), (0, h + 0.06, -0.025), hair, n=3, cut=0.1); m.ball((0.205, 0.2, 0.12), (0, h + 0.0, -0.105), hair, n=2)
+    if style == 'bun': m.ball(0.1, (0, h + 0.18, -0.19), hair, n=2)
+    if style == 'long': m.ball((0.19, 0.28, 0.1), (0, h - 0.12, -0.14), hair, n=2)
+    if style == 'curly': m.ball((0.27, 0.22, 0.25), (0, h + 0.12, -0.05), hair, n=3, cut=0.0)
+    if style == 'tail': m.tube([(0, h + 0.08, -0.2), (0, h - 0.06, -0.3), (0, h - 0.28, -0.26)], [0.07, 0.075, 0.03], hair)
+    if beard: m.ball((0.15, 0.13, 0.09), (0, h - 0.13, 0.13), beard, n=2)
+    y = h + 0.1
+    if hat == 'chef': m.cyl(0.19, 0.22, (0, y, 0), '#ffffff', n=18); m.ball((0.25, 0.13, 0.25), (0, y + 0.24, 0), '#ffffff')
+    if hat == 'cap': m.ball((0.228, 0.19, 0.228), (0, y - 0.01, -0.01), hatc, cut=0.0); m.ball((0.15, 0.025, 0.14), (0, y + 0.01, 0.22), hatc, n=2)
+    if hat == 'helmet': m.ball((0.245, 0.21, 0.245), (0, y - 0.01, 0), hatc, cut=0.0, mat=SHINY); m.cyl(0.28, 0.03, (0, y - 0.02, 0.01), hatc, n=20, mat=SHINY)
+    if hat == 'straw': m.cyl(0.36, 0.035, (0, y, 0), '#e8c66a', n=22, bevel=0.01); m.ball((0.21, 0.19, 0.21), (0, y + 0.01, 0), '#eccf7c', cut=0.0)
+    if hat == 'band': m.ring(0.215, 0.025, (0, y - 0.01, -0.01), hatc, r=(84, 0, 0))
+    if hat == 'visor': m.box((0.34, 0.1, 0.05), (0, h + 0.01, 0.19), hatc, bevel=0.04, mat=WINDOW); m.ring(0.225, 0.03, (0, h + 0.03, 0), '#ffffff', r=(90, 0, 0), mat=SHINY)
+    if hold: hold(m)
+    if tall != 1.0:
+        for i, (pv, pf, col, mat, j, sh) in enumerate(m.parts):
+            for v in pv: v.y *= tall
+            m.parts[i] = (pv, pf, col, mat, (j[0], j[1], j[2] * tall, j[3]) if j else None, sh)
+    return m
+
 def quad(name, coat, belly, long=0.9, tall=0.8, fat=0.3, legs=0.07, head=0.24, neck=0.3, muzzle=0.14, spots=None, dark=None):
     """An animal on four legs. Gives back the model and the middle of its head."""
     m = Model(name); d = dark or coat; z = long / 2

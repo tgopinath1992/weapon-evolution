@@ -1,4 +1,4 @@
-# Status: 0.3.0, small playable version
+# Status: 0.3.1, small playable version
 
 ## New in 0.2.0
 An apprentice can forge for you, good but seldom perfect, with 1×, 2× and 4× speed. New: flying sparks, steam, a fire that breathes, endless goals and a surprise to catch.

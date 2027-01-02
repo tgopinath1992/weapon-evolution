@@ -1,7 +1,7 @@
 extends Node
 ## Autoload "BT": the services every game shares.
 
-const VERSION := "0.4.1"
+const VERSION := "0.4.2"
 
 var settings := BTSettings.new()
 var locale := BTLocale.new()
