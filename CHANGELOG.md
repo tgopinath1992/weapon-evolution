@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 - 2027-01-02
+The smithy is now real 3D. Turn it with your finger while a fox and a bear pour, hammer and cool each piece.
+
 ## 0.2.0 - 2027-01-02
 An apprentice can forge for you, good but seldom perfect, with 1×, 2× and 4× speed. New: flying sparks, steam, a fire that breathes, endless goals and a surprise to catch.
 

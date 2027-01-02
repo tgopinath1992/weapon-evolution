@@ -18,22 +18,22 @@
   "screenshots": [
     {
       "src": "/games/weapon-evolution/screen-desktop.jpg",
-      "alt": "A glowing khopesh being cast above an anvil, with the list of bronze age pieces",
+      "alt": "A fox and a bear pour glowing metal in a warm smithy",
       "kind": "desktop"
     },
     {
       "src": "/games/weapon-evolution/screen-desktop-2.jpg",
-      "alt": "A star sword inside two rings on a silver anvil among the stars",
+      "alt": "A star sword on the anvil in a smithy among the stars",
       "kind": "desktop"
     },
     {
       "src": "/games/weapon-evolution/screen-phone.jpg",
-      "alt": "A glowing khopesh being cast above an anvil, with the list of bronze age pieces, on a phone",
+      "alt": "A fox and a bear pour glowing metal in a warm smithy, on a phone",
       "kind": "phone"
     },
     {
       "src": "/games/weapon-evolution/screen-phone-2.jpg",
-      "alt": "A star sword inside two rings on a silver anvil among the stars, on a phone",
+      "alt": "A star sword on the anvil in a smithy among the stars, on a phone",
       "kind": "phone"
     }
   ],
@@ -42,7 +42,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/weapon-evolution",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -62,6 +62,7 @@
     "Desktop"
   ],
   "features": [
+    "Real 3D: drag to turn the view, pinch or scroll to come closer",
     "18 pieces to make by hand in six ages",
     "Three quick moments of timing for each piece",
     "A museum with a short fact about every real piece",
@@ -82,6 +83,7 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
+    "The smithy is now real 3D. Turn it with your finger while a fox and a bear pour, hammer and cool each piece.",
     "An apprentice can forge for you, good but seldom perfect, with 1×, 2× and 4× speed. New: flying sparks, steam, a fire that breathes, endless goals and a surprise to catch.",
     "First playable version, small on purpose."
   ],

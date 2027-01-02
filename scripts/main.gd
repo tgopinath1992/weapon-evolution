@@ -135,7 +135,7 @@ func _tick(delta: float) -> void:
 	# Your own hand always wins: the apprentice waits while you work.
 	_hands -= delta
 	if auto and _hands <= 0.0 and not is_busy() and game.help(delta):
-		view.press()
+		view.strike()
 	game.tick(delta)
 
 func _update() -> void:
@@ -257,4 +257,4 @@ func _key(code: Key) -> void:
 		if game.step == WeaponGame.POUR and game.holding:
 			game.release()
 		else:
-			view.press()
+			view.strike()

@@ -64,5 +64,5 @@ names = ["knife", "handaxe", "spear", "khopesh", "bronze_shield", "bronze_helmet
 for im, n in zip(cells("forge-pieces.webp", 6, 3, 320, 4, haze=196), names): save(im, f"pieces/{n}.webp", 90)
 names = ["hammer", "bellows", "crucible", "tongs", "gloves", "coin", "anvil", "barrel", "trophy", "blueprint", "furnace", "ore"]
 for im, n in zip(cells("forge-tools.webp", 4, 3, 256), names): save(im, f"tools/{n}.webp")
-for n in ["cave", "smithy", "stars"]: scene(f"forge-{n}.webp", f"places/{n}.webp")
+# The painted places stay in documentation/originals: the game shows a 3D scene instead.
 brand(.5, .55, .9, 1, "tools/anvil.webp")

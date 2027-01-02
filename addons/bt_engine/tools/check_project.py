@@ -22,6 +22,14 @@ def engine_hash(root):
             h.update(str(p.relative_to(base)).encode()); h.update(p.read_bytes())
     return h.hexdigest()
 
+def models_ok(p):
+    """Our own 3D models: packed, with a list of names and sizes that adds up to the whole file."""
+    import gzip, struct
+    try:
+        d = p.read_bytes(); raw = gzip.decompress(d[4:]); h = struct.unpack("<I", raw[:4])[0]; head = json.loads(raw[4:4 + h])
+        return len(raw) == struct.unpack("<I", d[:4])[0] == 4 + h + sum(n * 56 + i * 4 for n, i, _ in head.values()) and len(head) > 0
+    except Exception: return False
+
 def png_or_webp_size(p):
     b = p.read_bytes()[:40]
     if b[:8] == b"\x89PNG\r\n\x1a\n": return struct.unpack(">II", b[16:24]) + (b[25] in (4, 6),)
@@ -62,7 +70,8 @@ def main():
     for p in files:
         rel = p.relative_to(root)
         if rel.parts[0] not in ("assets", "audio", "animations") or p.suffix == ".import" or p.name == ".gitkeep": continue
-        need(p.suffix in ALLOWED, f"{rel}: unsupported format")
+        if str(rel) == "assets/models.bin": need(models_ok(p), f"{rel}: not a model file made by tools/build_models.py")
+        else: need(p.suffix in ALLOWED, f"{rel}: unsupported format")
         h = hashlib.sha256(p.read_bytes()).hexdigest(); need(h not in seen, f"{rel}: same file as {seen.get(h)}"); seen[h] = rel
         folder = "/".join(rel.parts[:-1]) + "/"
         need(folder in lic or str(rel) in lic, f"{rel}: no licence entry for {folder} in ASSET_LICENSES.md")

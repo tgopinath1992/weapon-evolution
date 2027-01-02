@@ -7,6 +7,6 @@ on:
 permissions: {contents: write}
 jobs:
   release:
-    uses: tgopinath1992/baniantree-game-engine/.github/workflows/game-release.yml@v0.3.0
+    uses: tgopinath1992/baniantree-game-engine/.github/workflows/game-release.yml@v0.4.1
     with: {dry_run: "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}"}
     secrets: inherit
