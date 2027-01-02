@@ -4,6 +4,31 @@
    "size": "1536x1024",
    "transparent": false,
    "prompt": "Create an image, landscape 3:2 (1536x1024). Key art for a game called Weapon Evolution, about the craft of a forge through the ages: a great stone forge glowing with molten orange metal and an anvil in the centre with a brilliant unfinished star-metal sword resting on it and sparks rising; behind it, on a museum-like wall, a stone axe, a bronze shield, an iron helmet and an ornate steel sword in order of age. Calm, no fighting. Main subject centred, with spare room at left and right. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no text, no letters, no logos, no watermark."
+  },
+  "forge-pieces": {
+   "size": "1774x887",
+   "transparent": true,
+   "prompt": "Create an image, landscape 1536x1024, fully transparent background. A game sprite sheet: exactly 18 separate museum objects in a strict grid of 6 columns and 3 rows, each centred in its cell, same visual height, each standing upright or tilted slightly, clear empty space between them, nothing touching. Row 1: a small flint stone knife; a chipped stone hand axe; a stone-tipped wooden spear; a curved bronze sickle sword; a round bronze shield; a bronze helmet with cheek guards. Row 2: a short iron sword; an iron bearded axe with wooden handle; an iron lamellar chest armour; a long steel sword; a coiled flexible steel ribbon sword with a round hilt; a steel knight helmet. Row 3: an icy blue crystal bow; a wooden staff with a glowing moon stone; a sword with a glowing ember blade; a shining star-metal sword; a golden sun shield; a hammer made from a dark blue comet stone. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no blood, no text, no letters, no grid lines, no watermark."
+  },
+  "forge-tools": {
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Create an image, landscape 1536x1024, fully transparent background. A game sprite sheet: exactly 12 separate objects in a strict grid of 4 columns and 3 rows, each centred in its cell, same visual size, clear empty space between them, nothing touching. Row 1: a heavy blacksmith hammer; leather forge bellows; a round clay crucible full of glowing molten metal; iron tongs. Row 2: a pair of leather work gloves; one thick gold coin with a plain star stamped on it; a big iron anvil; a wooden barrel full of water. Row 3: a small stone museum pedestal with a gold trophy cup; a rolled parchment blueprint; a small stone furnace with fire inside; a lump of glowing blue star metal ore. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no text, no letters, no grid lines, no watermark."
+  },
+  "forge-cave": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: inside a wide prehistoric cave workshop, a glowing stone fire pit at the back, flint chips and clay pots at the sides, simple painted animal marks on the cave wall, warm orange firelight; in the centre of the lower third a large flat stone block with an empty flat top, seen straight on. Calm, empty middle above the stone. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no text, no letters, no watermark."
+  },
+  "forge-smithy": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: inside a wide medieval smithy with timber beams, a brick furnace glowing at the back left, tools hanging on the walls, a water barrel at the right, warm orange light and a cool blue window; in the centre of the lower third a large iron anvil on a wooden block with an empty flat top, seen straight on. Calm, empty middle above the anvil. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no text, no letters, no watermark."
+  },
+  "forge-stars": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: a magical forge on a floating platform among the stars, tall crystal columns, a furnace of blue and violet starfire at the back, a deep indigo sky with a nebula and a small comet; in the centre of the lower third a large silver anvil with faint glowing blue lines and an empty flat top, seen straight on. Calm, empty middle above the anvil. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no text, no letters, no watermark."
   }
  }
 }

@@ -1,0 +1,162 @@
+{
+ "offline_cap_hours": 8,
+ "ages": [
+  {
+   "id": "stone",
+   "cost": 0,
+   "pieces": [
+    "knife",
+    "handaxe",
+    "spear"
+   ],
+   "prices": [
+    4,
+    7,
+    12
+   ]
+  },
+  {
+   "id": "bronze",
+   "cost": 320,
+   "pieces": [
+    "khopesh",
+    "bronze_shield",
+    "bronze_helmet"
+   ],
+   "prices": [
+    22,
+    37,
+    64
+   ]
+  },
+  {
+   "id": "iron",
+   "cost": 4500,
+   "pieces": [
+    "sword",
+    "axe",
+    "armour"
+   ],
+   "prices": [
+    130,
+    221,
+    377
+   ]
+  },
+  {
+   "id": "steel",
+   "cost": 60000,
+   "pieces": [
+    "longsword",
+    "urumi",
+    "helmet"
+   ],
+   "prices": [
+    800,
+    1360,
+    2320
+   ]
+  },
+  {
+   "id": "magic",
+   "cost": 800000,
+   "pieces": [
+    "ice_bow",
+    "moon_staff",
+    "ember"
+   ],
+   "prices": [
+    4800,
+    8160,
+    13920
+   ]
+  },
+  {
+   "id": "star",
+   "cost": 11000000,
+   "pieces": [
+    "star_sword",
+    "sun_shield",
+    "comet_hammer"
+   ],
+   "prices": [
+    30000,
+    51000,
+    87000
+   ]
+  }
+ ],
+ "strikes": 6,
+ "pour_seconds": 1.9,
+ "pour_goal": 0.78,
+ "good": 0.62,
+ "upgrades": [
+  {
+   "id": "bellows",
+   "base_cost": 30,
+   "growth": 2.9,
+   "max_level": 5
+  },
+  {
+   "id": "hammer",
+   "base_cost": 60,
+   "growth": 6.0,
+   "max_level": 3
+  },
+  {
+   "id": "steady",
+   "base_cost": 45,
+   "growth": 3.4,
+   "max_level": 6
+  },
+  {
+   "id": "name",
+   "base_cost": 25,
+   "growth": 2.35,
+   "max_level": 18
+  },
+  {
+   "id": "helper",
+   "base_cost": 180,
+   "growth": 3.0,
+   "max_level": 12
+  }
+ ],
+ "achievements": [
+  {
+   "id": "made",
+   "stat": "made",
+   "goal": 50
+  },
+  {
+   "id": "perfect",
+   "stat": "perfect",
+   "goal": 10
+  },
+  {
+   "id": "flawless",
+   "stat": "streak",
+   "goal": 5
+  },
+  {
+   "id": "steel",
+   "stat": "age",
+   "goal": 3
+  },
+  {
+   "id": "star",
+   "stat": "age",
+   "goal": 5
+  },
+  {
+   "id": "museum",
+   "stat": "museum",
+   "goal": 18
+  },
+  {
+   "id": "masters",
+   "stat": "masters",
+   "goal": 6
+  }
+ ]
+}

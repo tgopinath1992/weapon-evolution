@@ -1,10 +1,22 @@
-# Implementation status
+# Status: 0.1.0, small playable version
 
-**Planned. Nothing is playable yet.** This is number 6 of 15 in the development order.
+## In the game
+Every piece is made by hand in three short moments: pour, hammer and cool. Good timing makes a masterpiece, and the best copy goes into your museum with a short true fact. Work through six ages and 18 pieces, from a flint knife to a star sword. Nobody is ever hurt: this is a game about making things.
 
-| Area | State |
-|---|---|
-| Repository, checks, engine pin | Done |
-| Game design | First outline in `documentation/design.md` |
-| Gameplay, art, sound | Not started |
-| Android, web and iOS builds | Not started |
+It also has achievements, settings, saving on the device, original sounds, and layouts for upright phones and wide screens.
+
+## Checked
+- A player who is a little late every time fills the museum in about 27 minutes in the automatic test, with no wait longer than 14 minutes between ages.
+- Rules, saving, broken saves, every tab and every pop-up are tested on each push.
+
+## Not done
+- Not yet tried on a real phone.
+- English only.
+- The facts in the game were written with care but not checked by an expert.
+- No ads, purchases or online services.
+
+## Ideas for later
+- Patterns and handles to choose
+- Orders from museums around the world
+- A different way of making for each age
+- Tamil and other languages

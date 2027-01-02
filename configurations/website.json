@@ -3,8 +3,8 @@
   "slug": "weapon-evolution",
   "name": "Weapon Evolution",
   "tagline": "Run one forge through every age.",
-  "description": "Run one forge through every age. The craft is the game: historical and fantasy pieces in a museum, with no violence shown.",
-  "overview": "Weapon Evolution is a planned game in the Progression Universe. Smelt, hammer in rhythm, and fit parts together to forge better gear for heroes. You climb step by step: stone, bronze, iron, steel, enchanted and star-metal forges. What makes it different: the craft is the game: historical and fantasy pieces in a museum, with no violence shown. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "description": "Pour, hammer and cool 18 pieces by hand, from a flint knife to a star sword, and fill a museum with your best work.",
+  "overview": "Every piece is made by hand in three short moments. Hold to pour and let go at the line, tap in time with the rings to hammer, then cool it at just the right instant. Good timing makes a masterpiece. The best copy of each piece goes on show in your museum with a short true fact: a khopesh from Egypt, a bronze helmet beaten from one sheet, the bending urumi of South India. Work through the stone, bronze, iron and steel ages, then into two made-up ones with ice bows and star-metal. This is a game about making things. Nobody is ever hurt in it. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Casual"
@@ -15,13 +15,34 @@
     "progression"
   ],
   "coverImage": "/games/weapon-evolution/card.jpg",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "/games/weapon-evolution/screen-desktop.jpg",
+      "alt": "A glowing khopesh being cast above an anvil, with the list of bronze age pieces",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/weapon-evolution/screen-desktop-2.jpg",
+      "alt": "A star sword inside two rings on a silver anvil among the stars",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/weapon-evolution/screen-phone.jpg",
+      "alt": "A glowing khopesh being cast above an anvil, with the list of bronze age pieces, on a phone",
+      "kind": "phone"
+    },
+    {
+      "src": "/games/weapon-evolution/screen-phone-2.jpg",
+      "alt": "A star sword inside two rings on a silver anvil among the stars, on a phone",
+      "kind": "phone"
+    }
+  ],
   "trailerUrl": null,
-  "gameUrl": null,
+  "gameUrl": "https://weapon-evolution-web.vercel.app",
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/weapon-evolution",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -31,7 +52,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "coming-soon",
+  "status": "beta",
   "forKids": false,
   "ageRange": "10+",
   "devices": [
@@ -41,15 +62,31 @@
     "Desktop"
   ],
   "features": [
-    "Smelt, hammer in rhythm and fit parts together",
-    "Stone, bronze, iron, steel and beyond",
-    "A museum of historical and fantasy pieces",
-    "About the craft, with no violence shown"
+    "18 pieces to make by hand in six ages",
+    "Three quick moments of timing for each piece",
+    "A museum with a short fact about every real piece",
+    "Apprentices who keep earning while you are away",
+    "No fighting, and no piece is ever lost",
+    "Saves on your device, with no login"
   ],
   "howToPlay": [
-    "Smelt, hammer in rhythm, and fit parts together to forge better gear for heroes.",
-    "Stone, bronze, iron, steel, enchanted and star-metal forges.",
-    "The craft is the game: historical and fantasy pieces in a museum, with no violence shown."
+    "Hold to pour, and let go when it reaches the line.",
+    "Tap each time the two rings meet.",
+    "Tap when the marker is in the green to cool it.",
+    "Make all three pieces of an age, then open the next one."
   ],
-  "accent": "#E0662E"
+  "accent": "#E0662E",
+  "iconImage": "/games/weapon-evolution/icon.jpg",
+  "supportUrl": "https://github.com/tgopinath1992/weapon-evolution/issues/new/choose",
+  "privacyUrl": "/privacy",
+  "releaseDate": "2027-01-02",
+  "releaseNotes": [
+    "First playable version, small on purpose."
+  ],
+  "accessibility": [
+    "Keyboard play",
+    "Less movement",
+    "High contrast",
+    "Larger text"
+  ]
 }

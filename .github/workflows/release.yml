@@ -1,0 +1,12 @@
+name: Release
+on:
+  push: {tags: ["v*"]}
+  workflow_dispatch:
+    inputs:
+      dry_run: {type: boolean, default: true, description: Test with a throwaway key}
+permissions: {contents: write}
+jobs:
+  release:
+    uses: tgopinath1992/baniantree-game-engine/.github/workflows/game-release.yml@v0.2.0
+    with: {dry_run: "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}"}
+    secrets: inherit

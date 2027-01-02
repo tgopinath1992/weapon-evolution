@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1d1116">
+<title>$GODOT_PROJECT_NAME</title>
+$GODOT_HEAD_INCLUDE
+<style>
+html,body{margin:0;height:100%;background:#1d1116;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#canvas{display:block;position:fixed;inset:0;outline:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;background:#1d1116;color:#efdfcd;font:600 18px system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .3s}
+#load img{width:min(34vw,160px);height:auto}
+#bar{width:min(70vw,300px);height:14px;border-radius:7px;background:#4a2a24;overflow:hidden}
+#fill{height:100%;width:0;background:#ff8a3a;border-radius:7px;transition:width .2s}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This game needs a browser with canvas support.</canvas>
+<div id="load" role="status"><img src="$GODOT_SPLASH" alt=""><div id="bar"><div id="fill"></div></div><div id="msg">Loading…</div></div>
+<script src="$GODOT_URL"></script>
+<script>
+const load=document.getElementById('load'),fill=document.getElementById('fill'),msg=document.getElementById('msg');
+const fail=e=>{console.error(e);fill.parentNode.style.display='none';msg.textContent='The game could not start. '+(e&&e.message?e.message:e)+' Please reload, or try an up-to-date browser.'};
+const missing=Engine.getMissingFeatures({threads:$GODOT_THREADS_ENABLED});
+if(missing.length)fail('This browser is missing: '+missing.join(', ')+'.');
+else new Engine($GODOT_CONFIG).startGame({onProgress:(c,t)=>{if(t>0){const p=Math.min(100,c/t*100);fill.style.width=p+'%';msg.textContent=p<100?'Loading… '+Math.round(p)+'%':'Starting…'}}}).then(()=>{load.style.opacity=0;setTimeout(()=>load.remove(),300)},fail);
+</script>
+</body>
+</html>
