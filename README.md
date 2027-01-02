@@ -5,7 +5,7 @@ Every piece is made by hand in three short moments: pour, hammer and cool. Good 
 A BanianTree Games project, made with Godot 4.7.2. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for what is done and what is not.
 
 ## Play and change it
-Open the folder in Godot 4.7.2 and press Play, or use a Codespace. Space does everything: press once to start pouring, again to stop, then in time with the rings. 1 to 4 switch tabs. A switches the autopilot, S changes the speed. Drag, or use the left and right arrows, to turn the 3D view.
+Open the folder in Godot 4.7.2 and press Play, or use a Codespace. Space does everything: press once to start pouring, again to stop, then in time with the rings. 1 to 4 switch tabs. S changes the speed. Drag, or use the left and right arrows, to turn the 3D view.
 
 ```bash
 godot --headless --path . --import

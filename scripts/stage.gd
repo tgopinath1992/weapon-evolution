@@ -6,7 +6,6 @@ extends BTStage3D
 const STARS := [Color("c9d3e6"), Color("ffffff"), Color("ffe08a"), Color("ffb020")]
 const SCENE_OF := [0, 1, 1, 1, 2, 2]
 const HEIGHT := 1.0
-signal by_hand
 var game: WeaponGame
 var _blow := 1.0
 var _flash := 0.0
@@ -59,7 +58,6 @@ func _grab(at: Vector2) -> bool:
 	return true
 
 func _let_go(_at: Vector2) -> void:
-	by_hand.emit()
 	game.release()
 
 func _tap(_at: Vector2) -> void:
@@ -78,10 +76,9 @@ func release(at: Vector2) -> void:
 		_let_go(at)
 
 func _work() -> void:
-	by_hand.emit()
 	strike()
 
-## For the keyboard and the autopilot too.
+## For the keyboard too.
 func strike() -> void:
 	if game.step == WeaponGame.HAMMER and game._rest <= 0.0:
 		_blow = 0.0

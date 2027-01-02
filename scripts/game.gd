@@ -29,8 +29,6 @@ var marker := 0.0
 var _scores: Array = []
 var _rest := 0.0
 var _way := 1.0
-var _aim := 0.0
-var _pause := 0.0
 
 func _init() -> void:
 	cfg = JSON.parse_string(FileAccess.get_file_as_string("res://configurations/game.json"))
@@ -209,37 +207,6 @@ func tick(delta: float) -> void:
 			if marker >= 1.0 or marker <= 0.0:
 				_way = -_way
 				marker = clampf(marker, 0.0, 1.0)
-
-## The apprentice: one careful smith who is good, but seldom perfect. Returns true for a blow.
-func help(delta: float) -> bool:
-	_pause -= delta
-	match step:
-		POUR:
-			if _pause <= 0.0 and not holding:
-				_aim = randf_range(0.5, 2.3) * (1.0 if randf() < 0.5 else -1.0)
-				press()
-			elif holding and fill >= float(cfg.pour_goal) + _aim * pour_zone():
-				release()
-				_aim = randf_range(0.5, 2.3) * (1.0 if randf() < 0.5 else -1.0)
-		HAMMER:
-			if _rest <= 0.0 and beat >= 1.0 + _aim * beat_zone():
-				_aim = randf_range(0.5, 2.3) * (1.0 if randf() < 0.5 else -1.0)
-				return true
-		COOL:
-			if absf(marker - cool_goal()) < cool_zone() * (0.6 + 0.6 * absf(_aim)):
-				press()
-				_pause = 1.1
-		DONE:
-			if _pause <= 0.0 and _rest <= 0.0:
-				var next := ""
-				for p in cfg.ages[age].pieces:
-					if not best.has(p) and next == "":
-						next = p
-				pick(next if next != "" else cfg.ages[age].pieces[-1])
-				if step == DONE:
-					press()
-				_pause = 0.5
-	return false
 
 func can_advance() -> bool:
 	return age + 1 < cfg.ages.size() and set_done(age)
