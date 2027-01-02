@@ -42,7 +42,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/weapon-evolution",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -68,7 +68,7 @@
     "A museum with a short fact about every real piece",
     "Apprentices who keep earning while you are away",
     "No fighting, and no piece is ever lost",
-    "An autopilot you can switch on and off, and 1×, 2× and 4× speed",
+    "1×, 2× and 4× speed",
     "Saves on your device, with no login"
   ],
   "howToPlay": [
@@ -83,6 +83,7 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
+    "You play by hand now: the Auto button is gone. Everything you buy still works for you. The speed button stays.",
     "The smiths are now people: cave dwellers, smithy workers and star smiths. The workshop is simpler and calmer.",
     "The smithy is now real 3D. Turn it with your finger while the smiths pour, hammer and cool each piece.",
     "An apprentice can forge for you, good but seldom perfect, with 1×, 2× and 4× speed. New: flying sparks, steam, a fire that breathes, endless goals and a surprise to catch.",

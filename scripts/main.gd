@@ -43,13 +43,10 @@ func _load_game(d: Dictionary) -> void:
 func _save_game() -> Dictionary:
 	return game.to_dict()
 
-var _hands := 0.0
-
 func _make_stage() -> Control:
 	view = WeaponStage.new()
 	view.game = game
 	view.font = heading
-	view.by_hand.connect(func() -> void: _hands = 3.0)
 	return view
 
 func _moment(score: float) -> void:
@@ -88,13 +85,6 @@ func _next_piece() -> void:
 func _worth() -> float:
 	return maxf(game.helper_rate() + game.price(game.piece) / 11.0, 0.5)
 
-func _auto() -> void:
-	if auto_buy(game.upgrades, 0.3):
-		game.stats.add("buys")
-
-func _big() -> Callable:
-	return _advance if game.can_advance() and game.wallet.get_amount("coins") >= float(game.cfg.ages[game.age + 1].cost) else Callable()
-
 func _make_hud() -> void:
 	_money = dark_panel()
 	hud.add_child(_money)
@@ -132,10 +122,6 @@ func _layout_hud(inset: float) -> void:
 	_note.size = Vector2(hud.size.x - 40, 36)
 
 func _tick(delta: float) -> void:
-	# Your own hand always wins: the apprentice waits while you work.
-	_hands -= delta
-	if auto and _hands <= 0.0 and not is_busy() and game.help(delta):
-		view.strike()
 	game.tick(delta)
 
 func _update() -> void:

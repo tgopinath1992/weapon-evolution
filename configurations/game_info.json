@@ -9,7 +9,7 @@
     "Incremental",
     "Fantasy"
   ],
-  "version": "0.3.1",
+  "version": "0.3.2",
   "status": "vertical-slice",
   "android_package": "com.baniantree.weaponevolution",
   "platforms": [
