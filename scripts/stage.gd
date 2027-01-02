@@ -6,6 +6,7 @@ extends Control
 const SCENES := [["cave", 0.49, 0.665], ["smithy", 0.475, 0.665], ["stars", 0.49, 0.61]]
 const SCENE_OF := [0, 1, 1, 1, 2, 2]
 const STARS := [Color("c9d3e6"), Color("ffffff"), Color("ffe08a"), Color("ffb020")]
+signal by_hand
 var game: WeaponGame
 var font: Font
 var _back: Array = []
@@ -20,6 +21,10 @@ var _word_t := 9.0
 var _sparks: Array = []
 var _shown := 0.0
 var _glow: GradientTexture2D
+var _shake := 0.0
+var _gain := ""
+var _gain_t := 9.0
+var _steam: Array = []
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
@@ -42,6 +47,7 @@ func _ready() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		by_hand.emit()
 		if event.pressed:
 			press()
 		else:
@@ -59,6 +65,10 @@ func moment(score: float) -> void:
 	_word_col = [Color("ffb9a0"), Color.WHITE, Color("ffe08a")][n]
 	_word_t = 0.0
 	_flash = 1.0 if n > 0 else 0.3
+	_shake = [0.4, 0.7, 1.0][n]
+	if game.step == WeaponGame.COOL and BT.motion():
+		for i in 22:
+			_steam.append({"p": middle() + Vector2(randf_range(-0.35, 0.35), randf_range(-0.1, 0.25)) * big(), "t": -randf() * 0.5, "s": randf_range(0.8, 1.5)})
 	if BT.motion():
 		for i in 6 + n * 8:
 			var a := randf_range(-PI, 0.0)
@@ -68,6 +78,11 @@ func _process(delta: float) -> void:
 	_time += delta
 	_swing = minf(_swing + delta * 5.0, 1.0)
 	_flash = maxf(_flash - delta * 4.0, 0.0)
+	_shake = maxf(_shake - delta * 4.5, 0.0)
+	_gain_t += delta
+	for s in _steam:
+		s.t += delta
+	_steam = _steam.filter(func(s: Dictionary) -> bool: return s.t < 1.2)
 	_word_t += delta
 	_shown = minf(_shown + delta * 3.0, 1.0) if game.step == WeaponGame.DONE else 0.0
 	for s in _sparks:
@@ -96,9 +111,19 @@ func big() -> float:
 func middle() -> Vector2:
 	return anvil() - Vector2(0, big() * 0.42)
 
+func earned(coins: float) -> void:
+	_gain = "+" + BTNumber.short(coins)
+	_gain_t = 0.0
+
 func _draw() -> void:
-	draw_texture_rect(_back[SCENE_OF[game.age]], _view(), false)
-	var c := middle()
+	var calm := 1.0 if BT.motion() else 0.0
+	var view := _view()
+	view.position += Vector2(sin(_time * 83.0), cos(_time * 67.0)) * 7.0 * _shake * calm
+	draw_texture_rect(_back[SCENE_OF[game.age]], view, false)
+	# The fire of the workshop breathes.
+	var fire := 0.5 + 0.3 * sin(_time * 5.0) + 0.2 * sin(_time * 11.3)
+	draw_texture_rect(_glow, Rect2(Vector2(-size.x * 0.25, size.y * 0.25), size * Vector2(1.5, 1.1)), false, Color(1.0, 0.5, 0.16, 0.1 * fire * calm) if game.age < 4 else Color(0.35, 0.6, 1.0, 0.1 * fire * calm))
+	var c := middle() + Vector2(0, 5.0 * _flash * calm)
 	var s := big()
 	var art: Texture2D = _art[game.piece]
 	var hot := Color(3.0, 1.35, 0.5) if game.age < 4 else Color(1.5, 1.6, 3.0)
@@ -108,7 +133,7 @@ func _draw() -> void:
 		WeaponGame.HAMMER:
 			var left := 1.0 - game.strikes.size() / float(game.strike_count())
 			_light(c, s, hot, 0.55 + 0.4 * _flash)
-			_put(art, c, s, Color.WHITE.lerp(hot, 0.25 + 0.75 * left))
+			_put(art, c, s * (1.0 + 0.05 * _flash * calm), Color.WHITE.lerp(hot, 0.25 + 0.75 * left + 0.06 * sin(_time * 7.0) * calm), 0.05 * _flash * calm * (1.0 if game.strikes.size() % 2 else -1.0))
 			_rings(c, s)
 			_pips(c + Vector2(0, s * 0.72))
 			_hammer(c, s)
@@ -119,7 +144,16 @@ func _draw() -> void:
 		WeaponGame.DONE:
 			_done(c, s, art)
 	for p in _sparks:
-		draw_circle(p.p, 5.0 * (1.0 - p.t / 0.7) + 1.0, Color(1.0, 0.8, 0.35, 1.0 - p.t / 0.7))
+		var tail: Vector2 = p.p - p.v * 0.035
+		draw_line(tail, p.p, Color(1.0, 0.62, 0.2, 0.7 * (1.0 - p.t / 0.7)), 4.0, true)
+		draw_circle(p.p, 5.0 * (1.0 - p.t / 0.7) + 1.0, Color(1.0, 0.85, 0.45, 1.0 - p.t / 0.7))
+	for p in _steam:
+		if p.t > 0.0:
+			var u: float = p.t / 1.2
+			var r: float = s * (0.1 + 0.22 * u) * p.s
+			draw_texture_rect(_glow, Rect2(p.p - Vector2(r + sin(u * 5.0 + p.s * 9.0) * 14.0, r + u * s * 0.8), Vector2.ONE * r * 2.0), false, Color(0.93, 0.96, 1.0, 0.4 * sin(u * PI)))
+	if _gain_t < 1.3:
+		_text(_gain, c - Vector2(0, s * 0.66 + _gain_t * 46.0), 46, Color(Color("ffe08a"), 1.0 - smoothstep(0.8, 1.3, _gain_t)))
 	if _word_t < 0.7:
 		_text(_word, c - Vector2(0, s * 0.5 + 24.0 + _word_t * 50.0), 42, Color(_word_col, 1.0 - smoothstep(0.35, 0.7, _word_t)))
 	_prompt()

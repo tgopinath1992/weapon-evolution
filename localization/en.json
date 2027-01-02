@@ -128,5 +128,14 @@
  "piece.sun_shield": "Sun shield",
  "piece.sun_shield.fact": "Stores daylight. One bright morning lasts a whole week.",
  "piece.comet_hammer": "Comet hammer",
- "piece.comet_hammer.fact": "Leaves a tail of sparks. Comets do that too: their tails are dust and gas lit by the sun."
+ "piece.comet_hammer.fact": "Leaves a tail of sparks. Comets do that too: their tails are dust and gas lit by the sun.",
+ "auto.on": "Auto on",
+ "auto.off": "Auto off",
+ "auto.label": "Autopilot",
+ "speed.label": "Game speed",
+ "goal.take": "Collect",
+ "gift.got": "Lucky catch! +{n}",
+ "goal.buys": "Buy {n} tools",
+ "goal.made": "Make {n} pieces",
+ "goal.perfect": "Make {n} perfect pieces"
 }

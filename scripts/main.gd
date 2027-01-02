@@ -18,6 +18,10 @@ func _ready() -> void:
 	save_name = "weapon_evolution"
 	save_version = WeaponGame.SAVE_VERSION
 	stage_share = 0.56
+	lively = true
+	gift_icon = "tools/trophy.webp"
+	coin_icon = "tools/coin.webp"
+	goal_defs = [{"stat": "made", "step": 3, "growth": 1.35}, {"stat": "perfect", "step": 1, "growth": 1.3}, {"stat": "buys", "step": 2, "growth": 1.2}]
 	colors.merge({"paper": Color("efdfcd"), "card": Color("fff9f1"), "ink": Color("2e1c18"), "soft": Color("74564a"), "line": Color("dcc3a8"), "accent": Color("bb4413"), "good": Color("2c7a45"), "night": Color("1d1116")}, true)
 	for s in ["pour", "hit", "miss", "cool", "buy", "good", "done"]:
 		BT.audio.register(s, "res://audio/%s.wav" % s)
@@ -39,10 +43,13 @@ func _load_game(d: Dictionary) -> void:
 func _save_game() -> Dictionary:
 	return game.to_dict()
 
+var _hands := 0.0
+
 func _make_stage() -> Control:
 	view = WeaponStage.new()
 	view.game = game
 	view.font = heading
+	view.by_hand.connect(func() -> void: _hands = 3.0)
 	return view
 
 func _moment(score: float) -> void:
@@ -57,7 +64,8 @@ func _moment(score: float) -> void:
 func _finished(id: String, q: float, coins: float, first: bool) -> void:
 	var m := WeaponGame.mark(q)
 	BT.audio.play("done" if m >= 2 else "buy", 1.0 + minf(game.streak, 8) * 0.03)
-	toast("+" + BTNumber.short(coins), load("res://assets/tools/coin.webp"))
+	view.earned(coins)
+	fly_coins(view.middle(), 4 + m * 3)
 	if first:
 		store()
 		later(func() -> void:
@@ -76,6 +84,16 @@ func _next_piece() -> void:
 			game.pick(p)
 			break
 	open_tab(tab)
+
+func _worth() -> float:
+	return maxf(game.helper_rate() + game.price(game.piece) / 11.0, 0.5)
+
+func _auto() -> void:
+	if auto_buy(game.upgrades, 0.3):
+		game.stats.add("buys")
+
+func _big() -> Callable:
+	return _advance if game.can_advance() and game.wallet.get_amount("coins") >= float(game.cfg.ages[game.age + 1].cost) else Callable()
 
 func _make_hud() -> void:
 	_money = dark_panel()
@@ -114,9 +132,15 @@ func _layout_hud(inset: float) -> void:
 	_note.size = Vector2(hud.size.x - 40, 36)
 
 func _tick(delta: float) -> void:
+	# Your own hand always wins: the apprentice waits while you work.
+	_hands -= delta
+	if auto and _hands <= 0.0 and not is_busy() and game.help(delta):
+		view.press()
 	game.tick(delta)
 
 func _update() -> void:
+	air.kind = "sparks" if game.age < 5 else "stars"
+	air.color = Color("ff9a3c") if game.age < 4 else Color("9fd0ff")
 	var own := game.wallet.get_amount("coins")
 	_coins.text = BTNumber.short(own)
 	_rate.visible = game.helper_rate() > 0.0

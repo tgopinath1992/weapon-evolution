@@ -9,7 +9,7 @@ concurrency: {group: "build-${{ github.ref }}", cancel-in-progress: true}
 permissions: {contents: read}
 jobs:
   game:
-    uses: tgopinath1992/baniantree-game-engine/.github/workflows/game-ci.yml@v0.2.0
+    uses: tgopinath1992/baniantree-game-engine/.github/workflows/game-ci.yml@v0.3.0
     with:
       android: ${{ github.event_name != 'pull_request' }}
       web: ${{ github.event_name != 'pull_request' }}

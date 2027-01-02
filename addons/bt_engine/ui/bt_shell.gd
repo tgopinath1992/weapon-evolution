@@ -6,6 +6,10 @@ extends Control
 ##
 ## Texts come from localization: tab.<id>, set.<key>, ui.on, ui.off, ui.ok, ui.cancel,
 ## ui.max, more.settings, more.reset, more.version, reset.info, reset.yes.
+##
+## Set `lively` to get a strip with goals, an autopilot and a speed button, and a layer of
+## movement over the stage. It needs the texts auto.on, auto.off, auto.label, speed.label,
+## goal.take, gift.got and goal.<stat>.
 
 var tabs: Array = ["more"]
 var tab_icons := {}
@@ -19,6 +23,16 @@ var colors := {
 	"paper": Color("efe0c4"), "card": Color("fffaf0"), "ink": Color("33211a"), "soft": Color("76594a"),
 	"line": Color("dcc6a0"), "accent": Color("c94f0c"), "good": Color("2c7a45"), "night": Color("1a1210"), "bad": Color("a3200f"),
 }
+const SPEEDS := [1, 2, 4]
+var lively := false
+var gift_icon := ""
+var coin_icon := ""
+## See BTGoals. Every stat needs a text goal.<stat> with {n}.
+var goal_defs: Array = []
+var goals: BTGoals
+var air: BTLively
+var auto := true
+var speed := 1
 var tab := ""
 var stage: Control
 var hud: Control
@@ -38,6 +52,20 @@ var _save_wait := 10.0
 var _wall := 0.0
 var _save_enabled := true
 var _started := false
+var _auto_wait := 1.0
+var _big_wait := 0.0
+const BIG_WAIT := 10.0
+## With the autopilot on, a pop-up that only says something closes by itself.
+const READ_WAIT := 14.0
+var _goal_wait := 0.0
+var _goal_at := -1.0
+var _goal_still := 0.0
+var _goal_text: Label
+var _goal_bar: ProgressBar
+var _goal_button: Button
+var _auto_button: Button
+var _speed_button: Button
+var _gifts := 0
 
 # --- Override ---------------------------------------------------------------
 
@@ -52,6 +80,15 @@ func _tick(_delta: float) -> void: pass
 func _update() -> void: pass
 func _came_back(_seconds: float) -> void: pass
 func _key(_code: Key) -> void: pass
+## One small piece of work for the autopilot, about three times a second. Leave the big decisions to the player.
+func _auto() -> void: pass
+## The next big step (a new place, a new age) when it is possible now, or an empty Callable.
+## The autopilot leaves it to the player for a while, and then takes it.
+func _big() -> Callable: return Callable()
+## Coins for one second of play. Goals and surprises pay a multiple of it.
+func _worth() -> float: return 1.0
+func _stat(id: String) -> float: return get("game").stats.value(id)
+func _pay(coins: float) -> void: get("game").wallet.add("coins", coins)
 
 # --- Start ------------------------------------------------------------------
 
@@ -61,9 +98,17 @@ func start() -> void:
 	_save_enabled = DisplayServer.get_name() != "headless" and not OS.has_environment("BT_GALLERY")
 	tab = tabs[0]
 	_new_game()
+	goals = BTGoals.new(goal_defs, _stat)
 	var data := save.read() if _save_enabled else {}
 	if not data.is_empty():
 		_load_game(data)
+		var b: Dictionary = data.get("shell", {})
+		auto = bool(b.get("auto", true))
+		speed = int(b.get("speed", 1)) if int(b.get("speed", 1)) in SPEEDS else 1
+		goals = BTGoals.new(goal_defs, _stat)
+		goals.from_dict(b.get("goals", {}))
+	if lively and _save_enabled:
+		Engine.time_scale = speed
 	_started = true
 	build()
 	_wall = Time.get_unix_time_from_system()
@@ -94,6 +139,8 @@ func build() -> void:
 	stage = _make_stage()
 	stage.clip_contents = true
 	add_child(stage)
+	if lively:
+		_make_air()
 	hud = Control.new()
 	hud.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(hud)
@@ -109,6 +156,8 @@ func _build_sheet() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 0)
 	sheet.add_child(v)
+	if lively:
+		_make_strip(v)
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -184,6 +233,8 @@ func layout() -> void:
 	style.content_margin_bottom = bottom
 	sheet.add_theme_stylebox_override("panel", style)
 	hud.size = stage.size
+	if air:
+		air.size = stage.size
 	_layout_hud(inset)
 	if _overlay:
 		_overlay.size = size
@@ -199,10 +250,14 @@ func _process(delta: float) -> void:
 			_came_back(minf(away, offline_cap))
 	elif _overlay == null:
 		_tick(minf(delta, 0.25))
+		if lively:
+			_lively(delta)
 	_ui_wait -= delta
 	if _ui_wait <= 0.0:
 		_ui_wait = 0.1
 		_update()
+		if lively:
+			_update_strip()
 		for f in live:
 			f.call()
 	if _overlay == null and not _queue.is_empty():
@@ -230,6 +285,8 @@ func open_tab(id: String) -> void:
 		f.call()
 	if not same:
 		_scroll.scroll_vertical = 0
+		if lively and BT.motion() and is_inside_tree():
+			_cards_in()
 
 func badge(id: String, on: bool) -> void:
 	_badges[id].visible = on
@@ -285,7 +342,7 @@ func bounce(b: Control) -> void:
 	if not BT.motion():
 		return
 	b.pivot_offset = b.size * 0.5
-	var tw := b.create_tween()
+	var tw := b.create_tween().set_ignore_time_scale()
 	tw.tween_property(b, "scale", Vector2.ONE * 1.07, 0.06)
 	tw.tween_property(b, "scale", Vector2.ONE, 0.12)
 
@@ -319,6 +376,180 @@ func _setting_changed(key: String) -> void:
 		build.call_deferred()
 	elif tab == "more":
 		open_tab.call_deferred("more")
+
+# --- Lively -----------------------------------------------------------------
+
+func _make_air() -> void:
+	air = BTLively.new()
+	air.coin = load("res://assets/" + coin_icon) if coin_icon != "" else load("res://addons/bt_engine/art/coin.webp")
+	if gift_icon != "":
+		air.gift_art = load("res://assets/" + gift_icon)
+	# Pictures for the stores stay free of surprises.
+	air.gifts = _save_enabled and gift_icon != ""
+	add_child(air)
+	air.caught.connect(func(p: Vector2) -> void:
+		_gifts = mini(_gifts + 1, 10)
+		var v := maxf(_worth(), 0.5) * (60.0 + 10.0 * _gifts)
+		_pay(v)
+		BT.haptics.pulse(40)
+		_sound_good()
+		toast(BT.t("gift.got", {"n": BTNumber.short(v)})))
+
+func _sound_good() -> void:
+	BT.audio.play("good")
+
+## Coins that fly from a place on the stage to the purse.
+func fly_coins(from: Vector2, n := 5) -> void:
+	if air:
+		air.fly(from, n)
+
+func _input(event: InputEvent) -> void:
+	# The surprise floats above everything on the stage, so it is asked first.
+	if lively and air and _overlay == null and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and air.touch(event.position):
+		get_viewport().set_input_as_handled()
+
+func _strip_button(text: String, wide: float, action: Callable) -> Button:
+	var b := BTUI.button(text, col("line"), col("ink"), 22)
+	b.custom_minimum_size = Vector2(wide, 62)
+	b.pressed.connect(action)
+	return b
+
+func _make_strip(into: Control) -> void:
+	var m := MarginContainer.new()
+	for side in ["left", "right", "top"]:
+		m.add_theme_constant_override("margin_" + side, 12)
+	into.add_child(m)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	m.add_child(h)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = SIZE_EXPAND_FILL
+	v.size_flags_vertical = SIZE_SHRINK_CENTER
+	v.add_theme_constant_override("separation", 2)
+	h.add_child(v)
+	_goal_text = title("", 22, col("ink"), true)
+	_goal_text.add_theme_constant_override("line_spacing", -8)
+	v.add_child(_goal_text)
+	_goal_bar = ProgressBar.new()
+	_goal_bar.show_percentage = false
+	_goal_bar.max_value = 1.0
+	_goal_bar.step = 0.0
+	_goal_bar.custom_minimum_size.y = 12
+	_goal_bar.add_theme_stylebox_override("background", BTUI.box(col("line"), 6, 0))
+	_goal_bar.add_theme_stylebox_override("fill", BTUI.box(col("good"), 6, 0))
+	v.add_child(_goal_bar)
+	_goal_button = BTUI.button(BT.t("goal.take"), col("good"), Color.WHITE, 22)
+	_goal_button.custom_minimum_size = Vector2(128, 62)
+	_goal_button.pressed.connect(take_goal)
+	h.add_child(_goal_button)
+	_auto_button = _strip_button("", 116, func() -> void:
+		auto = not auto
+		_paint_strip()
+		store())
+	_auto_button.toggle_mode = false
+	h.add_child(_auto_button)
+	_speed_button = _strip_button("", 76, func() -> void: set_speed(SPEEDS[(SPEEDS.find(speed) + 1) % SPEEDS.size()]))
+	h.add_child(_speed_button)
+	_paint_strip()
+
+func set_speed(n: int) -> void:
+	speed = n
+	Engine.time_scale = n
+	_paint_strip()
+	bounce(_speed_button)
+	store()
+
+func _paint_strip() -> void:
+	for p in [[_auto_button, auto], [_speed_button, speed > 1]]:
+		for st in ["normal", "hover", "pressed"]:
+			p[0].add_theme_stylebox_override(st, BTUI.box(col("accent") if p[1] else col("line"), 18, 8))
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			p[0].add_theme_color_override(c, Color.WHITE if p[1] else col("ink"))
+	_auto_button.text = BT.t("auto.on" if auto else "auto.off")
+	_auto_button.accessibility_name = BT.t("auto.label") + ": " + _auto_button.text
+	_speed_button.text = "%d×" % speed
+	_speed_button.accessibility_name = BT.t("speed.label") + ": " + _speed_button.text
+
+func _goal_reward() -> float:
+	return maxf(_worth(), 0.5) * (40.0 + 2.0 * mini(goals.number, 40))
+
+func take_goal() -> void:
+	if not goals.is_done():
+		return
+	var v := _goal_reward()
+	_pay(v)
+	goals.next()
+	_goal_wait = 0.0
+	_sound_good()
+	BT.haptics.pulse(20)
+	fly_coins(Vector2(stage.size.x * 0.5, stage.size.y * 0.8), 12)
+	_update_strip()
+	bounce(_goal_bar)
+
+func _update_strip() -> void:
+	if goals.defs.is_empty():
+		_goal_text.get_parent().visible = false
+		_goal_button.visible = false
+		return
+	var done := goals.is_done()
+	_goal_text.text = BT.t("goal." + goals.def().stat, {"n": BTNumber.short(goals.target())}) + "  +" + BTNumber.short(_goal_reward())
+	_goal_bar.value = goals.progress() / maxf(goals.target(), 0.001)
+	_goal_button.visible = done
+
+func _lively(delta: float) -> void:
+	_goal_wait = _goal_wait + delta if goals.is_done() else 0.0
+	# A goal that does not move for three minutes makes way for another one. It comes back later.
+	_goal_still += delta
+	if not goals.defs.is_empty() and goals.progress() != _goal_at:
+		_goal_at = goals.progress()
+		_goal_still = 0.0
+	if _goal_still > 180.0:
+		_goal_still = 0.0
+		goals.next()
+	if auto:
+		# A finished goal waits a moment, so that there is something to see and to tap.
+		if _goal_wait > 4.0 * speed:
+			take_goal()
+		_auto_wait -= delta
+		if _auto_wait <= 0.0:
+			_auto_wait = 0.35
+			_auto()
+			var big := _big()
+			_big_wait = _big_wait + 0.35 / speed if big.is_valid() else 0.0
+			if _big_wait > BIG_WAIT and not is_busy():
+				_big_wait = 0.0
+				big.call()
+	if BT.motion():
+		var t := Time.get_ticks_msec() * 0.001
+		for id in _badges:
+			var d: Panel = _badges[id]
+			if d.visible:
+				d.pivot_offset = d.size * 0.5
+				d.scale = Vector2.ONE * (1.0 + 0.16 * sin(t * 5.0))
+		if _goal_button.visible:
+			_goal_button.pivot_offset = _goal_button.size * 0.5
+			_goal_button.scale = Vector2.ONE * (1.0 + 0.04 * sin(t * 6.0))
+
+func _cards_in() -> void:
+	var i := 0
+	for c in list.get_children():
+		if c is Control and i < 9:
+			c.modulate.a = 0.0
+			var tw := (c as Control).create_tween().set_ignore_time_scale()
+			tw.tween_interval(0.03 * i)
+			tw.tween_property(c, "modulate:a", 1.0, 0.16)
+			i += 1
+
+## For autopilots: buys the cheapest upgrade when it costs at most this share of the purse.
+func auto_buy(levels: BTLevels, share := 0.5) -> bool:
+	var wallet: BTWallet = get("game").wallet
+	var best := ""
+	for id in levels.defs:
+		if not levels.is_maxed(id) and (best == "" or levels.next_cost(id) < levels.next_cost(best)):
+			best = id
+	if best == "" or levels.next_cost(best) > wallet.get_amount(levels.currency(best)) * share:
+		return false
+	return levels.buy(best, wallet)
 
 # --- Pop-ups and messages ---------------------------------------------------
 
@@ -369,11 +600,18 @@ func popup(art: Texture2D, small: String, heading_text: String, text: String, bu
 		if first == null:
 			first = btn
 	first.grab_focus.call_deferred(true)
+	if lively and auto and buttons.size() == 1:
+		var mine := _overlay
+		var tw := p.create_tween().set_ignore_time_scale()
+		tw.tween_interval(READ_WAIT)
+		tw.tween_callback(func() -> void:
+			if mine == _overlay and auto:
+				first.pressed.emit())
 	if BT.motion():
 		p.scale = Vector2.ONE * 0.9
 		p.modulate.a = 0.0
 		p.resized.connect(func() -> void: p.pivot_offset = p.size * 0.5)
-		var tw := p.create_tween().set_parallel()
+		var tw := p.create_tween().set_parallel().set_ignore_time_scale()
 		tw.tween_property(p, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.tween_property(p, "modulate:a", 1.0, 0.15)
 
@@ -395,7 +633,7 @@ func toast(text: String, icon: Texture2D = null) -> void:
 	hud.add_child(p)
 	p.reset_size()
 	p.position = Vector2((stage.size.x - p.size.x) * 0.5, stage.size.y * 0.235)
-	var tw := p.create_tween()
+	var tw := p.create_tween().set_ignore_time_scale()
 	tw.tween_interval(2.0)
 	tw.tween_property(p, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(p.queue_free)
@@ -405,6 +643,7 @@ func ask_reset() -> void:
 		save.erase()
 		_queue.clear()
 		_new_game()
+		goals = BTGoals.new(goal_defs, _stat)
 		tab = tabs[0]
 		build()]])
 
@@ -416,7 +655,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var code := (event as InputEventKey).keycode
 	if _overlay:
 		return
-	if code >= KEY_1 and code < KEY_1 + tabs.size():
+	if lively and code == KEY_A:
+		_auto_button.pressed.emit()
+	elif lively and code == KEY_S:
+		_speed_button.pressed.emit()
+	elif code >= KEY_1 and code < KEY_1 + tabs.size():
 		open_tab(tabs[code - KEY_1])
 	else:
 		_key(code)
@@ -425,6 +668,8 @@ func store() -> void:
 	_save_wait = 10.0
 	if _save_enabled and _started:
 		var data := _save_game()
+		if lively:
+			data["shell"] = {"auto": auto, "speed": speed, "goals": goals.to_dict()}
 		data["time"] = Time.get_unix_time_from_system()
 		if not save.write(data):
 			push_warning("Could not save: " + save.last_error)
